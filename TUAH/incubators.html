@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usahawan — TUAH Inkubator Madu Kelulut</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="incubators">
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-brand" href="index.html"><img class="logo-img navbar-logo" src="" alt="TUAH"><div class="navbar-name">TUAH<span>Inkubator Madu Kelulut, PSP</span></div></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Utama</a></li><li><a href="about.html">Tentang Kami</a></li><li><a href="incubators.html" class="active">Usahawan</a></li><li><a href="products.html">Produk</a></li><li><a href="activities.html">Aktiviti</a></li><li><a href="achievement.html">Pencapaian</a></li><li><a href="partners.html">Rakan</a></li>
+      <li><a href="admin/login.html" class="nav-admin-btn"><i class="fas fa-lock"></i> Admin</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Usahawan <span>Inkubator TUAH</span></h1>
+  <p>Kenali 10 usahawan muda berbakat yang menjana pendapatan melalui penternakan madu kelulut</p>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Summary Stats -->
+    <div class="grid-4" style="margin-bottom:2.5rem">
+      <div style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;text-align:center">
+        <div style="font-size:1.8rem;font-weight:700;color:var(--gold-dark)">10</div>
+        <div style="font-size:0.8rem;color:var(--gray)">Jumlah Usahawan</div>
+      </div>
+      <div style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;text-align:center">
+        <div style="font-size:1.8rem;font-weight:700;color:var(--success)">8</div>
+        <div style="font-size:0.8rem;color:var(--gray)">Status Aktif</div>
+      </div>
+      <div style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;text-align:center">
+        <div style="font-size:1.8rem;font-weight:700;color:var(--gold-dark)">59</div>
+        <div style="font-size:0.8rem;color:var(--gray)">Jumlah Koloni</div>
+      </div>
+      <div style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;text-align:center">
+        <div style="font-size:1.8rem;font-weight:700;color:var(--honey)">RM 1,980</div>
+        <div style="font-size:0.8rem;color:var(--gray)">Purata Pendapatan/Bulan</div>
+      </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Semua</button>
+      <button class="filter-btn" data-filter="Maju">🌟 Peringkat Maju</button>
+      <button class="filter-btn" data-filter="Pertengahan">📈 Peringkat Pertengahan</button>
+      <button class="filter-btn" data-filter="Asas">🌱 Peringkat Asas</button>
+      <button class="filter-btn" data-filter="Graduan">🎓 Graduan</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid-4" id="usahawanGrid"></div>
+
+    <!-- Spesies Info -->
+    <div style="margin-top:3.5rem">
+      <h2 class="section-title">Spesies <span class="text-gold">Kelulut</span> Di Ladang Kami</h2>
+      <p class="section-subtitle">Tiga spesies lebah kelulut yang diternak oleh peserta inkubator TUAH</p>
+      <div class="grid-3">
+        <div style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:2rem;text-align:center">
+          <div style="font-size:3rem;margin-bottom:1rem">🐝</div>
+          <h3 style="color:var(--gold-dark);margin-bottom:0.5rem">Trigona itama</h3>
+          <p style="font-size:0.85rem">Spesies paling popular di Malaysia. Menghasilkan madu dengan kandungan antioksidan tinggi. Lebih mudah diternak dan produktif.</p>
+          <div style="margin-top:1rem"><span class="badge badge-gold">5 Usahawan</span></div>
+        </div>
+        <div style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:2rem;text-align:center">
+          <div style="font-size:3rem;margin-bottom:1rem">🐝</div>
+          <h3 style="color:var(--gold-dark);margin-bottom:0.5rem">Trigona thoracica</h3>
+          <p style="font-size:0.85rem">Menghasilkan madu masam manis yang menyegarkan. Koloni lebih kecil tetapi kualiti madu sangat tinggi dan bernilai premium.</p>
+          <div style="margin-top:1rem"><span class="badge badge-blue">3 Usahawan</span></div>
+        </div>
+        <div style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:2rem;text-align:center">
+          <div style="font-size:3rem;margin-bottom:1rem">🐝</div>
+          <h3 style="color:var(--gold-dark);margin-bottom:0.5rem">Trigona laeviceps</h3>
+          <p style="font-size:0.85rem">Spesies yang lebih kecil dengan madu berperisa unik. Sesuai untuk kawasan perumahan kerana sifatnya yang lebih aman.</p>
+          <div style="margin-top:1rem"><span class="badge badge-success">2 Usahawan</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><img class="logo-img navbar-logo" src="" alt="TUAH" style="margin-bottom:0.75rem"><p>Program Inkubator Keusahawanan Madu Kelulut, Politeknik Seberang Perai.</p></div>
+    <div><h4>Pautan Pantas</h4><ul><li><a href="index.html">Laman Utama</a></li><li><a href="about.html">Tentang Kami</a></li><li><a href="products.html">Produk</a></li><li><a href="activities.html">Aktiviti</a></li></ul></div>
+    <div class="footer-contact"><h4>Hubungi Kami</h4><p><i class="fas fa-phone"></i> 04-575 2000</p><p><i class="fas fa-envelope"></i> inkubator.tuah@psp.edu.my</p></div>
+  </div>
+  <div class="footer-bottom"><span>© 2024 TUAH — Politeknik Seberang Perai</span><span>Dibina dengan ❤️ untuk usahawan muda Malaysia</span></div>
+</footer>
+
+<script src="js/logo.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

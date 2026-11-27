@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produk — TUAH Inkubator Madu Kelulut</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="products">
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-brand" href="index.html"><img class="logo-img navbar-logo" src="" alt="TUAH"><div class="navbar-name">TUAH<span>Inkubator Madu Kelulut, PSP</span></div></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Utama</a></li><li><a href="about.html">Tentang Kami</a></li><li><a href="incubators.html">Usahawan</a></li><li><a href="products.html" class="active">Produk</a></li><li><a href="activities.html">Aktiviti</a></li><li><a href="achievement.html">Pencapaian</a></li><li><a href="partners.html">Rakan</a></li>
+      <li><a href="admin/login.html" class="nav-admin-btn"><i class="fas fa-lock"></i> Admin</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Katalog <span>Produk Kami</span></h1>
+  <p>15 produk berkualiti tinggi berasaskan madu kelulut asli dari inkubator TUAH</p>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Summary -->
+    <div class="grid-4" style="margin-bottom:2.5rem">
+      <div style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;text-align:center"><div style="font-size:1.8rem;font-weight:700;color:var(--gold-dark)">15</div><div style="font-size:0.8rem;color:var(--gray)">Jumlah Produk</div></div>
+      <div style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;text-align:center"><div style="font-size:1.8rem;font-weight:700;color:var(--success)">7</div><div style="font-size:0.8rem;color:var(--gray)">Kategori Produk</div></div>
+      <div style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;text-align:center"><div style="font-size:1.8rem;font-weight:700;color:var(--gold-dark)">4</div><div style="font-size:0.8rem;color:var(--gray)">Produk Halal JAKIM</div></div>
+      <div style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;text-align:center"><div style="font-size:1.8rem;font-weight:700;color:var(--honey)">RM 18 – RM 185</div><div style="font-size:0.8rem;color:var(--gray)">Julat Harga</div></div>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Semua</button>
+      <button class="filter-btn" data-filter="Madu Tulen">🍯 Madu Tulen</button>
+      <button class="filter-btn" data-filter="Propolis">💊 Propolis</button>
+      <button class="filter-btn" data-filter="Bee Pollen">🌸 Bee Pollen</button>
+      <button class="filter-btn" data-filter="Beewax">🕯️ Beewax</button>
+      <button class="filter-btn" data-filter="Produk Kecantikan">✨ Kecantikan</button>
+      <button class="filter-btn" data-filter="Madu Campuran">🌿 Madu Campuran</button>
+      <button class="filter-btn" data-filter="Set Hadiah">🎁 Set Hadiah</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid-4" id="produkGrid"></div>
+
+    <!-- Note -->
+    <div style="margin-top:3rem;background:linear-gradient(135deg,var(--black),#2d1a0e);border-radius:var(--radius);padding:2rem;color:var(--white);text-align:center">
+      <div style="font-size:2rem;margin-bottom:0.75rem">📦</div>
+      <h3 style="color:var(--gold);margin-bottom:0.5rem">Cara Membeli</h3>
+      <p style="color:#ccc">Hubungi terus usahawan kami atau kunjungi pameran kami untuk mendapatkan produk terbaik.</p>
+      <div style="display:flex;justify-content:center;gap:1.5rem;margin-top:1.25rem;flex-wrap:wrap">
+        <div><i class="fas fa-store" style="color:var(--gold)"></i> <span style="color:#ddd;font-size:0.88rem">Shopee: TUAH Madu Kelulut</span></div>
+        <div><i class="fab fa-instagram" style="color:var(--gold)"></i> <span style="color:#ddd;font-size:0.88rem">@tuah.madupsp</span></div>
+        <div><i class="fas fa-phone" style="color:var(--gold)"></i> <span style="color:#ddd;font-size:0.88rem">04-575 2000</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><img class="logo-img navbar-logo" src="" alt="TUAH" style="margin-bottom:0.75rem"><p>Program Inkubator Keusahawanan Madu Kelulut, Politeknik Seberang Perai.</p></div>
+    <div><h4>Pautan Pantas</h4><ul><li><a href="index.html">Laman Utama</a></li><li><a href="incubators.html">Usahawan</a></li><li><a href="activities.html">Aktiviti</a></li><li><a href="achievement.html">Pencapaian</a></li></ul></div>
+    <div class="footer-contact"><h4>Hubungi Kami</h4><p><i class="fas fa-phone"></i> 04-575 2000</p><p><i class="fas fa-envelope"></i> inkubator.tuah@psp.edu.my</p></div>
+  </div>
+  <div class="footer-bottom"><span>© 2024 TUAH — Politeknik Seberang Perai</span><span>Dibina dengan ❤️ untuk usahawan muda Malaysia</span></div>
+</footer>
+
+<script src="js/logo.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Dashboard — TUAH Admin</title>
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-page="exec-dashboard">
+
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><img class="logo-img sidebar-logo" src="" alt="TUAH"><div class="sidebar-title">TUAH Admin<span>Inkubator Madu Kelulut</span></div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Navigasi</div>
+      <a class="nav-item" data-href="dashboard.html" href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a class="nav-item active" data-href="executive-dashboard.html" href="executive-dashboard.html"><i class="fas fa-chart-line"></i> Exec Dashboard</a>
+      <div class="nav-section-label">Pengurusan</div>
+      <a class="nav-item" data-href="profil-inkubator.html" href="profil-inkubator.html"><i class="fas fa-users"></i> Profil Inkubator</a>
+      <a class="nav-item" data-href="produk.html" href="produk.html"><i class="fas fa-box"></i> Produk</a>
+      <a class="nav-item" data-href="jualan.html" href="jualan.html"><i class="fas fa-receipt"></i> Jualan</a>
+      <a class="nav-item" data-href="aktiviti.html" href="aktiviti.html"><i class="fas fa-calendar-alt"></i> Aktiviti</a>
+      <a class="nav-item" data-href="perancangan.html" href="perancangan.html"><i class="fas fa-tasks"></i> Perancangan</a>
+      <div class="nav-section-label">Laman Awam</div>
+      <a class="nav-item" href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Lihat Laman Web</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user"><div class="user-avatar admin-initial">A</div><div class="user-info"><div class="user-name admin-nama">Admin</div><div class="user-role admin-jawatan">Pengarah Program</div></div></div>
+      <button class="logout-btn"><i class="fas fa-sign-out-alt"></i> Log Keluar</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content">
+    <header class="top-header">
+      <div>
+        <button class="mobile-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+        <div class="page-title">Executive Dashboard</div>
+        <div class="page-breadcrumb">TUAH Admin &rsaquo; Executive Dashboard</div>
+      </div>
+      <div class="header-right"><span class="header-badge">📊 Data Nov 2024</span></div>
+    </header>
+
+    <div class="page-body">
+
+      <!-- KPI Cards (rendered by JS) -->
+      <div class="kpi-grid" style="margin-bottom:1.75rem">
+        <div id="kpiJualan"></div>
+        <div id="kpiUsahawan"></div>
+        <div id="kpiKoloni"></div>
+        <div id="kpiMilestone"></div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="chart-grid">
+        <div class="chart-section">
+          <div class="chart-header">
+            <div class="chart-title"><i class="fas fa-chart-bar" style="color:var(--gold-dark)"></i> Jualan Bulanan 2024 (RM)</div>
+          </div>
+          <canvas id="chartJualan" height="200"></canvas>
+        </div>
+        <div class="chart-section">
+          <div class="chart-header">
+            <div class="chart-title"><i class="fas fa-chart-line" style="color:var(--honey)"></i> Pengeluaran Madu Bulanan (kg)</div>
+          </div>
+          <canvas id="chartMadu" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="chart-grid">
+        <div class="chart-section">
+          <div class="chart-header">
+            <div class="chart-title"><i class="fas fa-chart-pie" style="color:var(--gold-dark)"></i> Kategori Produk</div>
+          </div>
+          <canvas id="chartKategori" height="200"></canvas>
+        </div>
+        <div class="chart-section">
+          <div class="chart-header">
+            <div class="chart-title"><i class="fas fa-circle-notch" style="color:var(--success)"></i> Status Usahawan</div>
+          </div>
+          <canvas id="chartStatus" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- Summary Table -->
+      <div class="table-wrapper" style="margin-top:1.75rem">
+        <div class="table-header">
+          <div class="table-title"><i class="fas fa-table"></i> Ringkasan Jualan per Usahawan (Nov 2024)</div>
+        </div>
+        <table>
+          <thead><tr><th>Usahawan</th><th>Bilangan Jualan</th><th>Jumlah Jualan</th><th>Pendapatan Bulanan</th><th>Peringkat</th></tr></thead>
+          <tbody id="execTbody"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../js/logo.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+  // Extra: render exec summary table
+  document.addEventListener('DOMContentLoaded', () => {
+    const tbody = document.getElementById('execTbody');
+    if (!tbody) return;
+    const summary = dataUsahawan.map(u => {
+      const jualanU = dataJualan.filter(j => j.usahawan_id === u.id);
+      const total = jualanU.reduce((s, j) => s + j.jumlah, 0);
+      return { ...u, bilJualan: jualanU.length, totalJualan: total };
+    }).sort((a,b) => b.totalJualan - a.totalJualan);
+    tbody.innerHTML = summary.map(u => `
+      <tr>
+        <td><strong>${u.nama.split(' ').slice(0,3).join(' ')}</strong></td>
+        <td>${u.bilJualan} transaksi</td>
+        <td><strong>RM ${u.totalJualan.toLocaleString()}</strong></td>
+        <td>RM ${u.pendapatan_bulanan.toLocaleString()}</td>
+        <td><span class="badge ${u.peringkat==='Maju'?'badge-success':u.peringkat==='Graduan'?'badge-info':'badge-gold'}">${u.peringkat}</span></td>
+      </tr>
+    `).join('');
+  });
+</script>
+</body>
+</html>

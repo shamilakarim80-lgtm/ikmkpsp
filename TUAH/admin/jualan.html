@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekod Jualan — TUAH Admin</title>
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="admin-jualan">
+
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><img class="logo-img sidebar-logo" src="" alt="TUAH"><div class="sidebar-title">TUAH Admin<span>Inkubator Madu Kelulut</span></div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Navigasi</div>
+      <a class="nav-item" data-href="dashboard.html" href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a class="nav-item" data-href="executive-dashboard.html" href="executive-dashboard.html"><i class="fas fa-chart-line"></i> Exec Dashboard</a>
+      <div class="nav-section-label">Pengurusan</div>
+      <a class="nav-item" data-href="profil-inkubator.html" href="profil-inkubator.html"><i class="fas fa-users"></i> Profil Inkubator</a>
+      <a class="nav-item" data-href="produk.html" href="produk.html"><i class="fas fa-box"></i> Produk</a>
+      <a class="nav-item active" data-href="jualan.html" href="jualan.html"><i class="fas fa-receipt"></i> Jualan</a>
+      <a class="nav-item" data-href="aktiviti.html" href="aktiviti.html"><i class="fas fa-calendar-alt"></i> Aktiviti</a>
+      <a class="nav-item" data-href="perancangan.html" href="perancangan.html"><i class="fas fa-tasks"></i> Perancangan</a>
+      <div class="nav-section-label">Laman Awam</div>
+      <a class="nav-item" href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Lihat Laman Web</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user"><div class="user-avatar admin-initial">A</div><div class="user-info"><div class="user-name admin-nama">Admin</div><div class="user-role admin-jawatan">Pengarah Program</div></div></div>
+      <button class="logout-btn"><i class="fas fa-sign-out-alt"></i> Log Keluar</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content">
+    <header class="top-header">
+      <div>
+        <button class="mobile-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+        <div class="page-title">Rekod Jualan</div>
+        <div class="page-breadcrumb">TUAH Admin &rsaquo; Jualan</div>
+      </div>
+      <div class="header-right"><span class="header-badge">📅 November 2024</span></div>
+    </header>
+
+    <div class="page-body">
+
+      <!-- Summary Cards -->
+      <div class="kpi-grid" style="margin-bottom:1.75rem">
+        <div class="kpi-card"><div class="kpi-icon gold"><i class="fas fa-dollar-sign"></i></div><div><div class="kpi-value" id="summaryTotal">-</div><div class="kpi-label">Jumlah Keseluruhan</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon green"><i class="fas fa-check-circle"></i></div><div><div class="kpi-value" id="summaryLunas">-</div><div class="kpi-label">Sudah Lunas</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon honey"><i class="fas fa-clock"></i></div><div><div class="kpi-value" id="summaryBelum">-</div><div class="kpi-label">Belum Lunas</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon blue"><i class="fas fa-list"></i></div><div><div class="kpi-value" id="summaryRekod">-</div><div class="kpi-label">Jumlah Rekod</div></div></div>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="search-bar">
+        <input class="search-input" type="text" id="searchJualan" placeholder="Cari nama pembeli atau saluran...">
+        <select class="select-filter" id="filterStatus">
+          <option value="all">Semua Status</option>
+          <option value="Lunas">Lunas</option>
+          <option value="Belum Lunas">Belum Lunas</option>
+        </select>
+        <select class="select-filter" id="filterSaluran" onchange="filterSaluranJualan(this.value)">
+          <option value="all">Semua Saluran</option>
+          <option value="Online">Online</option>
+          <option value="Terus">Terus</option>
+          <option value="Pameran">Pameran</option>
+        </select>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-title"><i class="fas fa-receipt"></i> Senarai Rekod Jualan</div>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Tarikh</th><th>Produk</th><th>Usahawan</th><th>Pembeli</th><th>Kuantiti</th><th>Jumlah (RM)</th><th>Saluran</th><th>Status</th></tr></thead>
+            <tbody id="jualanTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../js/logo.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+function filterSaluranJualan(val) {
+  const list = val === 'all' ? dataJualan : dataJualan.filter(j => j.saluran === val);
+  renderJualanTable(list);
+  updateJualanSummary(list);
+}
+</script>
+</body>
+</html>
